@@ -13,4 +13,6 @@ font = "sans serif"
 [server]
 maxUploadSize = 20
 maxMessageSize = 512
-headless = false
+headless = true
+showEmailPrompt = false
+port = 8501
