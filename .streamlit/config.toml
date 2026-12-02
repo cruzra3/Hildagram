@@ -1,0 +1,16 @@
+# ============================================================================
+# BLOQUE: Apariencia nativa y límites de transferencia.
+# Función: fijar un tema claro y permitir subidas de fotos de hasta 20 MiB.
+# ============================================================================
+[theme]
+base = "light"
+primaryColor = "#CB3DA4"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FAF8FB"
+textColor = "#151515"
+font = "sans serif"
+
+[server]
+maxUploadSize = 20
+maxMessageSize = 512
+headless = false

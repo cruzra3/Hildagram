@@ -1,0 +1,154 @@
+/* ============================================================================
+   BLOQUE: Variables visuales y lienzo global.
+   Función: usar la estética blanca, negra y minimalista de la referencia.
+   ============================================================================ */
+:root { --hd-ink:#121212; --hd-muted:#747781; --hd-line:#ededed; --hd-violet:#9139db; --hd-pink:#ed168f; --hd-orange:#ff9344; }
+html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background:#ffffff !important; color:var(--hd-ink); }
+body, .stApp { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], footer, #MainMenu { display:none !important; }
+[data-testid="stMainBlockContainer"] { max-width:1330px !important; width:calc(100% - 245px) !important; margin-left:245px !important; padding:30px 46px 98px !important; }
+[data-testid="stMain"] { overflow-x:hidden; }
+a { color:inherit; }
+
+/* ============================================================================
+   BLOQUE: Barra lateral fija de escritorio.
+   Función: reproducir la navegación vertical de Instagram y destacar la ruta.
+   ============================================================================ */
+.hd-sidebar { position:fixed; inset:0 auto 0 0; width:245px; background:#fff; border-right:1px solid var(--hd-line); z-index:9999; display:flex; flex-direction:column; padding:33px 13px 18px 18px; }
+.hd-logo { display:flex; align-items:center; gap:11px; text-decoration:none !important; padding:0 12px; margin:0 0 51px; color:#151515 !important; }
+.hd-logo-mark { display:inline-flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; color:white; background:linear-gradient(135deg, var(--hd-orange),var(--hd-pink) 49%,var(--hd-violet)); border-radius:12px; width:36px; height:36px; flex-shrink:0; box-shadow:0 4px 9px #e832aa22; }
+.hd-logo-word { font-size:25px; font-family:Georgia,"Times New Roman",serif; letter-spacing:-1.2px; font-style:italic; font-weight:700; }
+.hd-desktop-links { display:flex; flex-direction:column; gap:10px; }
+.hd-nav-item { display:flex; gap:18px; align-items:center; color:#151515 !important; padding:14px 14px; border-radius:12px; text-decoration:none !important; font-size:17px; transition:background .13s ease; }
+.hd-nav-item:hover { background:#f7f7f7; }
+.hd-nav-item.is-active { background:#f8f7f9; font-weight:750; }
+.hd-nav-item.is-active svg { stroke-width:2.5; }
+.hd-nav-label { white-space:nowrap; }
+.hd-side-foot { margin-top:auto; padding:0 12px; color:#8d8d96; font-size:11px; white-space:nowrap; }
+.hd-status-dot { display:inline-block; width:7px; height:7px; background:#37be87; border-radius:100%; margin-right:5px; }
+.hd-mobile-bottom, .hd-mobile-top { display:none; }
+
+/* ============================================================================
+   BLOQUE: Encabezados y burbujas de categoría del feed.
+   Función: crear el aspecto de historias con colores de Instagram, sin
+   representar cuentas falsas ni funciones de seguimiento.
+   ============================================================================ */
+.hd-page-heading { margin:10px 0 22px; }
+.hd-page-heading h1 { color:#181818; font-size:27px; font-weight:780; letter-spacing:-.85px; margin:0 0 4px; line-height:1.3; }
+.hd-page-heading p { color:#85858e; font-size:13px; margin:0; }
+.hd-stories { display:flex; align-items:flex-start; gap:22px; margin:0 0 32px; padding:3px 4px 22px; border-bottom:1px solid var(--hd-line); }
+.hd-story { font-size:11.5px; color:#383838 !important; text-align:center; display:flex; flex-direction:column; gap:8px; align-items:center; text-decoration:none !important; min-width:67px; }
+.hd-story-ring { border:2.5px solid transparent; background:linear-gradient(#fff,#fff) padding-box,linear-gradient(35deg,#fcb442,#ff287b,#ab20ca) border-box; padding:4px; width:69px; height:69px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.hd-story-ring span { display:flex; align-items:center; justify-content:center; width:100%; height:100%; border-radius:50%; background:linear-gradient(140deg,#f8e9fe,#ffe9d4); color:#a6499d; font-size:24px; }
+.hd-story:hover .hd-story-ring { transform:scale(1.035); }
+.hd-story.is-active { font-weight:800; }
+.hd-story.is-active .hd-story-ring { box-shadow:0 0 0 2px #ffd7eb; }
+
+/* ============================================================================
+   BLOQUE: Cabecera, imagen y pie de publicación.
+   Función: reproducir post vertical con avatar, título, descripción y fecha.
+   ============================================================================ */
+.hd-post-header { display:flex; align-items:center; width:100%; gap:11px; padding:5px 0 12px; }
+.hd-avatar { color:#fff; background:linear-gradient(140deg,#fc9954 0%,#f232a4 54%,#843adc 100%); display:inline-flex; align-items:center; justify-content:center; font-family:Georgia,serif; font-weight:800; border-radius:50%; box-shadow:inset 0 0 0 3px #fff, 0 0 0 1px #f28bbf; }
+.hd-avatar-small { width:39px; height:39px; font-size:19px; }
+.hd-post-identity { display:flex; flex-direction:column; line-height:1.34; font-size:13px; }
+.hd-post-identity strong { font-weight:790; }
+.hd-post-date { color:#8b8b91; font-size:11px; }
+.hd-post-kind { color:#898b95; font-size:10px; font-weight:650; margin-left:auto; letter-spacing:.08em; }
+.hd-post-details { margin:12px 0 6px; }
+.hd-post-title { font-size:15px; font-weight:760; letter-spacing:-.2px; margin-bottom:4px; line-height:1.5; overflow-wrap:anywhere; }
+.hd-post-desc { font-size:13.5px; color:#34343b; line-height:1.6; overflow-wrap:anywhere; }
+.hd-post-uploaded { color:#9798a0; margin:10px 0 12px; font-size:11px; }
+.hd-post-divider { margin:16px 0 35px; border-bottom:1px solid var(--hd-line); }
+[class*="st-key-hd_feed_card_"] { max-width:620px; margin:0 auto; }
+[class*="st-key-hd_feed_card_"] [data-testid="stImage"] img { object-fit:contain; border-radius:5px; max-height:760px; background:#fafafa; }
+[class*="st-key-hd_feed_card_"] video { border-radius:5px; background:#0d0d0d; max-height:760px; }
+.hd-comment { padding:9px 0; font-size:13px; border-bottom:1px solid #f3f3f3; overflow-wrap:anywhere; }
+.hd-comment b { margin-right:5px; }
+
+/* ============================================================================
+   BLOQUE: Columna derecha de estadísticas.
+   Función: ocupar el espacio editorial de la captura, sin cuentas sugeridas.
+   ============================================================================ */
+[class*="st-key-hd_right_rail"] { max-width:310px; padding:17px 0; }
+.hd-rail-owner { display:flex; align-items:center; gap:14px; margin-bottom:36px; }
+.hd-rail-avatar { width:49px; height:49px; font-size:25px; }
+.hd-rail-owner strong { display:block; font-size:14px; }
+.hd-rail-owner small { display:block; margin-top:4px; color:#8c8c93; font-size:12px; }
+.hd-rail-subhead { font-size:13px; font-weight:750; margin:0 0 19px; }
+.hd-rail-stat { display:flex; align-items:center; gap:12px; margin:0 0 16px; font-size:12px; }
+.hd-rail-stat > span { font-size:20px; background:#f7f7f8; border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; }
+.hd-rail-stat > div { flex:1; }
+.hd-rail-stat > strong { font-size:13px; }
+.hd-rail-note { margin-top:30px; font-size:12px; color:#96969e; line-height:1.75; }
+.hd-rail-footer { font-size:10px; color:#b1b1b6; margin-top:17px; letter-spacing:.04em; }
+
+/* ============================================================================
+   BLOQUE: Cuadrícula de miniaturas y detalles del explorador.
+   Función: mantener previews cuadrados incluso con fotos/videos verticales.
+   ============================================================================ */
+[class*="st-key-hd_grid_card_"] { margin:0 0 13px; border:1px solid #f0f0f0; border-radius:9px; overflow:hidden; padding:5px; background:#fff; }
+[class*="st-key-hd_grid_card_"] [data-testid="stImage"] img { width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:6px; }
+.hd-grid-meta { padding:7px 4px 4px; display:flex; flex-direction:column; gap:3px; }
+.hd-grid-meta span { color:#be3e9e; font-size:10px; font-weight:750; }
+.hd-grid-meta strong { font-size:12px; line-height:1.4; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+.hd-grid-meta small { font-size:10px; color:#aaa; }
+[class*="st-key-hd_grid_card_"] button { border-radius:7px; font-size:12px; min-height:31px; }
+.hd-detail-container { max-width:650px; }
+
+/* ============================================================================
+   BLOQUE: Formulario de subida, estados vacíos y acciones.
+   Función: crear controles legibles para publicar fotos.
+   ============================================================================ */
+.hd-empty { text-align:center; padding:72px 22px; border:1px solid #f0edf2; border-radius:15px; background:linear-gradient(140deg,#fff,#fffbfe); }
+.hd-empty-symbol { font-size:54px; line-height:1; background:linear-gradient(130deg,#f38b4d,#e638aa,#8d49e5); color:transparent; background-clip:text; }
+.hd-empty h3 { font-size:23px; margin:20px 0 8px; }
+.hd-empty p { color:#888892; font-size:13px; line-height:1.65; max-width:380px; margin:auto; }
+[data-testid="stForm"] { border-color:#eee !important; border-radius:12px !important; }
+.stButton button[kind="primary"], button[data-testid="stBaseButton-primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] { background:linear-gradient(105deg,#e43e99,#9d3ddd); border:0; color:white; }
+button { transition:opacity .15s ease; }
+button:hover { opacity:.88; }
+
+/* ============================================================================
+   BLOQUE: Barra compacta para monitores medianos.
+   Función: reducir la barra a iconos y recuperar espacio para contenido.
+   ============================================================================ */
+@media (min-width:769px) and (max-width:1250px) {
+  .hd-sidebar { width:84px; padding-left:13px; padding-right:13px; align-items:center; }
+  .hd-logo { margin:0 0 45px; padding:0; }
+  .hd-logo-word, .hd-nav-label, .hd-side-foot { display:none; }
+  .hd-desktop-links { width:100%; }
+  .hd-nav-item { justify-content:center; padding:14px; }
+  [data-testid="stMainBlockContainer"] { width:calc(100% - 84px) !important; margin-left:84px !important; padding:26px 28px 84px !important; }
+}
+
+/* ============================================================================
+   BLOQUE: Presentación adaptativa de teléfonos.
+   Función: ocultar la barra lateral; usar navegación inferior fija,
+   columnas apiladas y controles multimedia táctiles de ancho completo.
+   ============================================================================ */
+@media (max-width:768px) {
+  .hd-sidebar { display:none !important; }
+  .hd-mobile-top { height:61px; position:sticky; top:0; z-index:100; background:#fff; border-bottom:1px solid var(--hd-line); display:flex; align-items:center; justify-content:space-between; padding:0 16px; margin:-16px -12px 19px; }
+  .hd-mobile-top a { display:flex; align-items:center; text-decoration:none !important; gap:9px; color:#111; }
+  .hd-mobile-top .hd-logo-mark { width:31px; height:31px; font-size:20px; }
+  .hd-mobile-top .hd-logo-word { font-size:21px; }
+  .hd-mobile-tag { color:#a8a7af; font-size:11px; }
+  .hd-mobile-bottom { display:flex; position:fixed; bottom:0; left:0; right:0; height:71px; padding-bottom:env(safe-area-inset-bottom); justify-content:space-around; background:#fff; border-top:1px solid #eaeaea; z-index:9999; }
+  .hd-mobile-item { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#4c4c4c !important; text-decoration:none !important; font-size:10px; }
+  .hd-mobile-item.is-active { color:#121212 !important; font-weight:800; }
+  .hd-mobile-item.is-active svg { stroke-width:2.7; }
+  [data-testid="stMainBlockContainer"] { width:100% !important; margin:0 !important; padding:16px 12px 105px !important; }
+  [class*="st-key-hd_right_rail"] { display:none !important; }
+  .hd-page-heading { margin:10px 0 16px; }
+  .hd-page-heading h1 { font-size:24px; }
+  .hd-stories { gap:14px; margin-bottom:19px; padding-bottom:17px; }
+  .hd-story-ring { width:61px; height:61px; }
+  .hd-story { min-width:61px; }
+  .hd-post-header { padding-top:12px; }
+  .hd-post-desc { font-size:13px; }
+  .hd-empty { padding:58px 16px; }
+  [data-testid="stHorizontalBlock"] { gap:7px !important; }
+  [class*="st-key-hd_grid_card_"] button { min-height:28px; font-size:11px; }
+  .hd-grid-meta strong { font-size:11px; }
+}

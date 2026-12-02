@@ -1,0 +1,6 @@
+# BLOQUE: Dependencias de la interfaz y del tratamiento multimedia.
+# Streamlit aporta páginas y formularios; Pillow procesa fotos;
+# imageio-ffmpeg incluye un ejecutable FFmpeg para video y miniaturas.
+streamlit>=1.57,<2.0
+Pillow>=10.4,<13
+imageio-ffmpeg>=0.5,<1.0

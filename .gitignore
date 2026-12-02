@@ -1,0 +1,16 @@
+# BLOQUE: Archivos privados/generados; excluir configuración local y contenido.
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+/data/*
+!/data/.gitkeep
+/media/photos/*
+!/media/photos/.gitkeep
+/media/videos/*
+!/media/videos/.gitkeep
+/media/thumbnails/*
+!/media/thumbnails/.gitkeep
+/media/.trash/*
+!/media/.trash/.gitkeep
